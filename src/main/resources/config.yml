@@ -1,0 +1,231 @@
+# ========================================
+#     AstrumLagFixer - Configuração
+# ========================================
+# Plugin otimizado para servidores survival
+# Configurações balanceadas para não afetar gameplay
+
+# ========================================
+# CONFIGURAÇÕES GERAIS
+# ========================================
+general:
+  # Intervalo entre limpezas automáticas (em minutos)
+  auto-clear-interval: 10
+
+  # Mostrar avisos aos jogadores antes da limpeza
+  warnings-enabled: true
+
+  # Tempo dos avisos antes da limpeza (em segundos)
+  warning-times:
+    - 60
+    - 30
+    - 10
+
+  # Mensagens personalizadas
+  messages:
+    warning: "&e&l[LagFixer] &fLimpeza automática em &c{time} segundos&f!"
+    cleared: "&a&l[LagFixer] &fForam removidos &e{items} itens&f, &e{mobs} mobs&f e &e{projectiles} projéteis&f!"
+    manual-clear: "&a&l[LagFixer] &fLimpeza manual executada!"
+    reload: "&a&l[LagFixer] &fConfiguração recarregada!"
+
+# ========================================
+# LIMPEZA DE ITENS
+# ========================================
+items:
+  # Ativar limpeza de itens
+  enabled: true
+
+  # Tempo mínimo que o item deve estar no chão antes de ser removido (em segundos)
+  # Isso evita remover itens recém-dropados
+  minimum-lifetime: 120
+
+  # Proteger itens de jogadores que morreram recentemente
+  protect-death-items: true
+  protect-death-time: 300  # 5 minutos
+
+  # Lista de itens que NUNCA serão removidos (importante para survival!)
+  protected-items:
+    - NETHERITE_INGOT
+    - NETHERITE_SCRAP
+    - ANCIENT_DEBRIS
+    - DIAMOND
+    - DIAMOND_BLOCK
+    - EMERALD
+    - EMERALD_BLOCK
+    - NETHER_STAR
+    - ELYTRA
+    - ENCHANTED_GOLDEN_APPLE
+    - TOTEM_OF_UNDYING
+    - DRAGON_EGG
+    - HEART_OF_THE_SEA
+    - TRIDENT
+    - MUSIC_DISC_5
+    - MUSIC_DISC_PIGSTEP
+    - NETHERITE_HELMET
+    - NETHERITE_CHESTPLATE
+    - NETHERITE_LEGGINGS
+    - NETHERITE_BOOTS
+    - NETHERITE_SWORD
+    - NETHERITE_PICKAXE
+    - NETHERITE_AXE
+    - NETHERITE_SHOVEL
+    - NETHERITE_HOE
+
+  # Proteger itens com encantamentos raros
+  protect-enchanted: true
+  rare-enchantments:
+    - MENDING
+    - INFINITY
+    - CHANNELING
+    - SILK_TOUCH
+
+  # Proteger itens nomeados (com anvil)
+  protect-named-items: true
+
+# ========================================
+# LIMPEZA DE MOBS
+# ========================================
+mobs:
+  # Ativar limpeza de mobs
+  enabled: true
+
+  # Limpar apenas mobs hostis (creeper, zombie, skeleton, etc)
+  only-hostile: true
+
+  # Número máximo de mobs do mesmo tipo por chunk antes de remover
+  max-per-chunk: 8
+
+  # Lista de mobs que NUNCA serão removidos
+  protected-mobs:
+    - VILLAGER
+    - IRON_GOLEM
+    - HORSE
+    - DONKEY
+    - MULE
+    - CAT
+    - WOLF
+    - PARROT
+    - COW
+    - PIG
+    - SHEEP
+    - CHICKEN
+    - AXOLOTL
+    - BEE
+    - STRIDER
+    - TRADER_LLAMA
+    - WANDERING_TRADER
+    # MOBS DE RAID - Descomente se quiser proteger SEMPRE (patrulhas + outposts + raids)
+    # Recomendado: use raid-protection-mode: 'smart' ao invés de adicionar aqui
+    #- PILLAGER
+    #- VINDICATOR
+    #- EVOKER
+    #- RAVAGER
+    #- WITCH
+
+  # Proteger mobs nomeados (com name tag)
+  protect-named: true
+
+  # Proteger mobs domesticados
+  protect-tamed: true
+
+  # Proteger mobs com equipamento customizado
+  protect-with-equipment: true
+
+  # Proteção de Raids - Escolha o modo:
+  # 'smart' = Protege APENAS mobs em raids ativas (detecta vila + aldeões) ⭐ RECOMENDADO
+  # 'always' = Protege TODOS os raiders sempre (patrulhas, outposts, raids)
+  # 'off' = Não protege raiders (raids vão quebrar!)
+  raid-protection-mode: 'smart'
+
+  # Remover mobs de fazendas automáticas em excesso
+  remove-farm-excess: true
+
+# ========================================
+# LIMPEZA DE PROJÉTEIS
+# ========================================
+projectiles:
+  # Ativar limpeza de projéteis
+  enabled: true
+
+  # Remover flechas presas em blocos/entidades após X segundos
+  remove-stuck-arrows: true
+  stuck-arrows-time: 30
+
+  # Remover tridentes presos após X segundos
+  remove-stuck-tridents: true
+  stuck-tridents-time: 60
+
+  # Limitar projéteis por chunk
+  max-per-chunk: 20
+
+# ========================================
+# OTIMIZAÇÕES ADICIONAIS
+# ========================================
+optimizations:
+  # Reduzir itens empilháveis próximos (merge items)
+  merge-items: true
+  merge-radius: 3.0
+
+  # Limitar XP orbs por área
+  limit-xp-orbs: true
+  max-xp-orbs-per-chunk: 30
+
+  # Desabilitar colisões de entidades em farms
+  reduce-collisions: true
+
+# ========================================
+# MUNDOS
+# ========================================
+worlds:
+  # Lista de mundos onde o plugin NÃO funcionará
+  disabled-worlds:
+    - world_creative
+    # - world_the_end
+
+# ========================================
+# ELYTRA ROCKET COOLDOWN
+# ========================================
+elytra-rocket-cooldown:
+  # Ativar cooldown para uso de foguetes com elytra
+  enabled: true
+
+  # Tempo de cooldown em segundos
+  cooldown-seconds: 3
+
+  # Permissão para bypass: astrumlagfixer.bypass.rocket
+
+# ========================================
+# ELYTRA SPEED LIMIT
+# ========================================
+elytra-speed-limit:
+  # Ativar limitador de velocidade com elytra
+  # Previne lag causado por jogadores voando muito rápido e carregando chunks rapidamente
+  enabled: true
+
+  # Velocidade horizontal máxima em blocos/tick
+  # Vanilla: sem foguetes ~0.5-1.0, com foguetes pode chegar a 4.0+
+  # Recomendado: 2.0-2.5 para servidores survival (bom equilíbrio)
+  max-horizontal-speed: 2.5
+
+  # Redução suave de velocidade (não para o jogador abruptamente)
+  smooth-reduction: true
+
+  # Notificar jogador quando atingir o limite
+  notify-player: true
+
+  # Cooldown entre notificações para não spammar (em segundos)
+  notify-cooldown: 10
+
+  # Mensagem exibida (usa cor #FF6B6B = vermelho suave)
+  message: "§#FF6B6BVelocidade de voo limitada para reduzir lag do servidor!"
+
+  # Permissão para bypass: astrumlagfixer.bypass.speedlimit
+
+# ========================================
+# DEBUG
+# ========================================
+debug:
+  # Mostrar informações detalhadas no console
+  enabled: false
+
+  # Mostrar estatísticas após cada limpeza
+  show-statistics: true

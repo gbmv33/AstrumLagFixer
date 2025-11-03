@@ -1,0 +1,41 @@
+name: AstrumLagFixer
+version: ${project.version}
+main: br.com.gbmv33.astrumlagfixer.AstrumLagFixer
+api-version: 1.21
+author: gbmv33
+description: Plugin de otimização para remover lag causado por entidades e itens
+
+commands:
+  lagfixer:
+    description: Comando principal do LagFixer
+    usage: /lagfixer <reload|clear|info>
+    aliases: [lf, lag]
+    permission: lagfixer.use
+  clearmobs:
+    description: Limpa entidades hostis manualmente
+    usage: /clearmobs
+    permission: lagfixer.clearmobs
+  clearitems:
+    description: Limpa itens do chão manualmente
+    usage: /clearitems
+    permission: lagfixer.clearitems
+
+permissions:
+  lagfixer.use:
+    description: Permite usar comandos do LagFixer
+    default: op
+  lagfixer.clearmobs:
+    description: Permite limpar mobs manualmente
+    default: op
+  lagfixer.clearitems:
+    description: Permite limpar itens manualmente
+    default: op
+  lagfixer.bypass:
+    description: Itens de jogadores com essa permissão não serão removidos
+    default: false
+  lagfixer.bypass.rocket:
+    description: Bypass para o cooldown de foguetes com elytra
+    default: false
+  lagfixer.bypass.speedlimit:
+    description: Bypass para o limite de velocidade com elytra
+    default: false
